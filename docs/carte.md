@@ -8,6 +8,7 @@ Dépendants : **server** (`go.mod`, `v0.1.1`) et **app** (`pubspec.yaml`, `ref: 
 ## Où est X ?
 - Hub et options Go : `fresque.go` ; tableau, clés `z`, fichier : `board.go`
 - Session Dart (sur `DocSession` de trame), présence et brouillon de trait : `dart/lib/src/session.dart`
+- Tableau côté client (éléments lus du document, ordre d'empilement, changements) : `dart/lib/src/board.dart`
 - Contrôleur (outil, sélection, suivi d'un pair) : `dart/lib/src/controller.dart`
 - Éléments, formes, géométrie : `dart/lib/src/element.dart`, `shapes.dart`, `geometry.dart`
 - Vue, rendu, export PNG et PDF : `dart/lib/src/board_view.dart`, `render.dart`, `pdf.dart`
@@ -21,9 +22,7 @@ Go (fresque est hors du go.work de Citadelle) :
 Dart (`flutter test`, pas `dart test` ; flutter n'est pas dans le PATH) :
 - analyse : `cd dart && TMPDIR=/data/tmp nix-shell ../../app/shell.nix --run 'flutter analyze'`
 - un fichier : `cd dart && TMPDIR=/data/tmp nix-shell ../../app/shell.nix --run 'flutter test test/geometry_test.dart'` (~35 s, nix-shell compris)
-- voie rapide (~5 s) : `TMPDIR=/data/tmp nix-shell ../../app/shell.nix --run 'export -p' > /data/tmp/app-env.sh` une fois,
-  puis `cd dart && bash -c '. /data/tmp/app-env.sh; export TMPDIR=/data/tmp; flutter test -r failures-only test/<fichier>.dart'`
-  (détail dans app/docs/carte.md, « Construire et tester vite »)
+- voie rapide (environnement sourcé, ~5 s) : voir `app/docs/carte.md`, « Construire et tester vite » ; `dart/` utilise le même `../../app/shell.nix`.
 - contre un trame local : `dart/pubspec_overrides.yaml` non suivi (`dependency_overrides`).
 
 ## Publier
