@@ -14,6 +14,9 @@
   `BoardView.onImageError` is told when the picture cannot be read, and
   `BoardController.insertImage` takes where to put it, `at`. Outside a
   browser nothing reads a picture from the clipboard yet.
+- Built on [trame](https://github.com/citadellefr/trame) v0.6.0: the protocol
+  does not change; the Go hub tells the format when a file is saved, and the
+  Flutter `DocSession` writes or clears its draft when it is disposed.
 
 ## 0.7.0
 

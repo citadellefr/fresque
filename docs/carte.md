@@ -2,7 +2,7 @@
 
 ## But et place
 Tableau blanc collaboratif : paquet Go `fresque` (format de tableau servi par le hub de **trame**) et client Flutter
-dans `dart/`. Dépend de trame (`go.mod` : `v0.5.0`, `dart/pubspec.yaml` : `ref: v0.5.1`).
+dans `dart/`. Dépend de trame (`go.mod` : `v0.6.0`, `dart/pubspec.yaml` : `ref: v0.6.0`).
 Dépendants : **server** (`go.mod`, `v0.1.1`) et **app** (`pubspec.yaml`, `ref: v0.6.0`, uniquement `features/office/`).
 
 ## Où est X ?
