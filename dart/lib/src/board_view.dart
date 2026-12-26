@@ -4,6 +4,9 @@ import 'dart:ui' show PointMode;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+// material_ui has its own Theme, blind to the one of an app that still
+// imports material.dart: move to it along with the apps.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
